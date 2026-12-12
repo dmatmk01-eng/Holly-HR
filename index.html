@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>พรีวิวแอป HR Hollywood</title>
+<meta name="claude:search" content="พรีวิวแอป HR บนมือถือที่กดเล่นได้ สลับบทบาทพนักงาน หัวหน้า และฝ่ายบุคคลได้ มีหน้าสแกนหน้าเข้างาน ยื่นคำขอลาและ OT อนุมัติคำขอ และตั้งรอบตัดเงินเดือน ใช้ข้อมูลตัวอย่าง หน้าตาเหมือนแอปลงเวลาและ HR ทั่วไป">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Anuphan',system-ui,sans-serif}
+a{color:#2F5BEA}a:hover{color:#1D3FB8}
+button{font-family:inherit;cursor:pointer}
+input,textarea{font-family:inherit;font-size:16px}
+@keyframes scanline{0%{top:12%}50%{top:82%}100%{top:12%}}
+@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+.hide-scroll::-webkit-scrollbar{display:none}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+<style>
+html,body{height:100%;background:#E7EBF3}
+#stage{min-height:100%;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:24px 0;box-sizing:border-box}
+#app{width:390px;height:844px;border-radius:36px;overflow:hidden;box-shadow:0 20px 60px rgba(15,27,45,.25);transform-origin:top center}
+@media (max-width:500px){#stage{padding:0;align-items:flex-start}#app{border-radius:0;box-shadow:none}}
+</style>
+</head>
+<body>
+<div id="stage"><div id="app"></div></div>
+<template id="tpl">
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F4F6FB; color: #0F1B2D; display: flex; flex-direction: column; overflow: hidden; position: relative">
+
+  <div style="background: #2F5BEA; color: #FFFFFF; padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; gap: 6px; background: rgba(255,255,255,0.14); padding: 4px; border-radius: 12px">
+      <button onClick="{{ roleEmp }}" style="flex: 1; min-height: 36px; border: 0; border-radius: 9px; font-size: 13px; font-weight: 600; background: {{ bgEmp }}; color: {{ fgEmp }}">พนักงาน</button>
+      <button onClick="{{ roleSup }}" style="flex: 1; min-height: 36px; border: 0; border-radius: 9px; font-size: 13px; font-weight: 600; background: {{ bgSup }}; color: {{ fgSup }}">หัวหน้า</button>
+      <button onClick="{{ roleHr }}" style="flex: 1; min-height: 36px; border: 0; border-radius: 9px; font-size: 13px; font-weight: 600; background: {{ bgHr }}; color: {{ fgHr }}">HR</button>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px">
+      <div style="width: 44px; height: 44px; border-radius: 50%; background: #FF7A1A; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px">{{ initial }}</div>
+      <div style="flex: 1">
+        <div style="font-size: 18px; font-weight: 700; line-height: 1.2">สวัสดี {{ userName }}</div>
+        <div style="font-size: 13px; opacity: 0.85">{{ userRole }}</div>
+      </div>
+      <button aria-label="การแจ้งเตือน" style="width: 44px; height: 44px; border-radius: 12px; border: 0; background: rgba(255,255,255,0.16); color: #FFFFFF; display: flex; align-items: center; justify-content: center; position: relative">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>
+        <span style="position: absolute; top: 9px; right: 10px; width: 8px; height: 8px; border-radius: 50%; background: #FF7A1A"></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="hide-scroll" style="flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+
+    <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+      <sc-if value="{{ isScan }}" hint-placeholder-val="{{ false }}">
+        <div style="background: #0F1B2D; border-radius: 20px; padding: 20px; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; gap: 14px">
+          <div style="font-size: 16px; font-weight: 600">สแกนใบหน้าเพื่อลงเวลาเข้า</div>
+          <div style="width: 220px; height: 270px; border-radius: 50%; border: 3px solid #4FD1A5; position: relative; overflow: hidden; background: #1C2B44">
+            <svg width="120" height="140" viewBox="0 0 24 28" fill="none" stroke="#5E7397" stroke-width="1.2" style="position: absolute; left: 50px; top: 60px" aria-hidden="true"><circle cx="12" cy="10" r="6"></circle><path d="M2 27c1-6 5-9 10-9s9 3 10 9"></path></svg>
+            <div style="position: absolute; left: 8%; right: 8%; height: 3px; background: #4FD1A5; border-radius: 3px; animation: scanline 2.2s ease-in-out infinite"></div>
+          </div>
+          <div style="font-size: 14px; color: #B8C6E0; text-align: center; animation: pulse 1.6s infinite">กำลังเทียบกับใบหน้าที่ลงทะเบียน · กะพริบตา 1 ครั้ง</div>
+          <div style="display: flex; gap: 8px; font-size: 12px; color: #B8C6E0">
+            <span style="background: #1C2B44; padding: 4px 10px; border-radius: 99px">GPS อยู่ในรัศมี 42/150 ม.</span>
+            <span style="background: #1C2B44; padding: 4px 10px; border-radius: 99px">กันรูปถ่าย (liveness)</span>
+          </div>
+          <div style="display: flex; gap: 10px; width: 100%">
+            <button onClick="{{ cancelScan }}" style="flex: 1; min-height: 48px; border-radius: 12px; border: 1px solid #3A4C6B; background: transparent; color: #FFFFFF; font-size: 15px">ยกเลิก</button>
+            <button onClick="{{ finishScan }}" style="flex: 2; min-height: 48px; border-radius: 12px; border: 0; background: #4FD1A5; color: #0F1B2D; font-size: 15px; font-weight: 700">จำลองสแกนสำเร็จ</button>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ notScan }}" hint-placeholder-val="{{ true }}">
+        <div style="background: #FFFFFF; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 6px 20px rgba(15,27,45,0.06)">
+          <div style="display: flex; justify-content: space-between; align-items: baseline">
+            <div style="font-size: 13px; color: #5B6678">เสาร์ 12 ธ.ค. 2569 · กะ 08:00–17:00</div>
+            <div style="font-size: 12px; font-weight: 600; color: {{ clockTagColor }}">{{ clockTag }}</div>
+          </div>
+          <div style="font-size: 44px; font-weight: 700; line-height: 1; letter-spacing: -1px">{{ clockTime }}</div>
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #1E7A57; background: #E6F6EF; padding: 8px 10px; border-radius: 10px">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
+            โรงงานอ่อนนุช 66 · อยู่ในรัศมี 42 ม. (กำหนด 150 ม.)
+          </div>
+          <sc-if value="{{ notStation }}" hint-placeholder-val="{{ true }}">
+            <button onClick="{{ startScan }}" style="min-height: 52px; border: 0; border-radius: 14px; background: #2F5BEA; color: #FFFFFF; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 10px">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"></path><circle cx="12" cy="10" r="3"></circle><path d="M7.5 17c1-2 2.6-3 4.5-3s3.5 1 4.5 3"></path></svg>
+              {{ scanLabel }}
+            </button>
+          </sc-if>
+          <sc-if value="{{ isStation }}" hint-placeholder-val="{{ false }}">
+            <div style="border: 2px dashed #2F5BEA; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px">
+              <div style="font-weight: 700; color: #2F5BEA">เครื่องนี้เป็น Station: หน้าโรงงาน 1</div>
+              <div style="font-size: 13px; color: #5B6678">พนักงานยืนหน้ากล้อง ระบบระบุตัวจากใบหน้าเอง ไม่ต้องล็อกอิน เพิ่ม Station ได้ไม่จำกัด</div>
+              <div style="font-size: 13px; display: flex; justify-content: space-between"><span>สมศรี ใจดี</span><span style="color: #1E7A57">เข้า 07:54</span></div>
+              <div style="font-size: 13px; display: flex; justify-content: space-between"><span>ประยุทธ ช่างไม้</span><span style="color: #1E7A57">เข้า 07:57</span></div>
+              <div style="font-size: 13px; display: flex; justify-content: space-between"><span>อนันต์ สีสวย</span><span style="color: #C2410C">เข้า 08:11 สาย</span></div>
+            </div>
+          </sc-if>
+          <button onClick="{{ toggleStation }}" style="min-height: 44px; border-radius: 12px; border: 1px solid #D5DBE7; background: #FFFFFF; color: #0F1B2D; font-size: 14px; font-weight: 600">{{ stationLabel }}</button>
+        </div>
+
+        <sc-if value="{{ isLead }}" hint-placeholder-val="{{ false }}">
+          <div style="background: #FFFFFF; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+            <div style="font-weight: 700">ทีมวันนี้</div>
+            <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; text-align: center">
+              <div style="background: #EEF2FD; border-radius: 12px; padding: 10px 4px"><div style="font-size: 22px; font-weight: 700; color: #2F5BEA">{{ teamIn }}</div><div style="font-size: 12px; color: #5B6678">มาแล้ว</div></div>
+              <div style="background: #FFF1E6; border-radius: 12px; padding: 10px 4px"><div style="font-size: 22px; font-weight: 700; color: #C2410C">{{ teamLate }}</div><div style="font-size: 12px; color: #5B6678">มาสาย</div></div>
+              <div style="background: #F1F3F7; border-radius: 12px; padding: 10px 4px"><div style="font-size: 22px; font-weight: 700">{{ teamLeave }}</div><div style="font-size: 12px; color: #5B6678">ลา</div></div>
+              <div style="background: #F1F3F7; border-radius: 12px; padding: 10px 4px"><div style="font-size: 22px; font-weight: 700">{{ teamAbsent }}</div><div style="font-size: 12px; color: #5B6678">ยังไม่เข้า</div></div>
+            </div>
+          </div>
+        </sc-if>
+
+        <div style="background: #FFFFFF; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+          <div style="font-weight: 700">สิทธิ์คงเหลือของฉัน</div>
+          <div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; justify-content: space-between; font-size: 14px"><span>ลาพักร้อน</span><span>4 / 6 วัน</span></div><div style="height: 8px; background: #EEF2FD; border-radius: 8px"><div style="width: 67%; height: 8px; background: #2F5BEA; border-radius: 8px"></div></div></div>
+          <div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; justify-content: space-between; font-size: 14px"><span>ลาป่วย</span><span>27 / 30 วัน</span></div><div style="height: 8px; background: #EEF2FD; border-radius: 8px"><div style="width: 90%; height: 8px; background: #2F5BEA; border-radius: 8px"></div></div></div>
+          <div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; justify-content: space-between; font-size: 14px"><span>OT เดือนนี้</span><span>12 ชม.</span></div><div style="height: 8px; background: #FFF1E6; border-radius: 8px"><div style="width: 40%; height: 8px; background: #FF7A1A; border-radius: 8px"></div></div></div>
+        </div>
+      </sc-if>
+    </sc-if>
+
+    <sc-if value="{{ isReq }}" hint-placeholder-val="{{ false }}">
+      <sc-if value="{{ noForm }}" hint-placeholder-val="{{ true }}">
+        <sc-if value="{{ showToast }}" hint-placeholder-val="{{ false }}">
+          <div style="background: #E6F6EF; color: #1E7A57; border-radius: 14px; padding: 12px 14px; font-size: 14px; font-weight: 600">ส่งคำขอแล้ว รอหัวหน้างานอนุมัติเป็นขั้นแรก</div>
+        </sc-if>
+        <div style="font-size: 20px; font-weight: 700">ยื่นคำขอ</div>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px">
+          <sc-for list="{{ types }}" as="t" hint-placeholder-count="8">
+            <button onClick="{{ t.pick }}" style="border: 0; background: #FFFFFF; border-radius: 16px; padding: 10px 4px; min-height: 84px; display: flex; flex-direction: column; align-items: center; gap: 6px">
+              <span style="width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; background: {{ t.tint }}; color: {{ t.ink }}">{{ t.short }}</span>
+              <span style="font-size: 12px; color: #0F1B2D; line-height: 1.2; text-align: center">{{ t.label }}</span>
+            </button>
+          </sc-for>
+        </div>
+        <div style="font-size: 16px; font-weight: 700; margin-top: 4px">คำขอของฉัน</div>
+        <sc-for list="{{ myReqs }}" as="r" hint-placeholder-count="3">
+          <div style="background: #FFFFFF; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 6px">
+            <div style="display: flex; justify-content: space-between; gap: 8px"><span style="font-weight: 600">{{ r.type }}</span><span style="font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 99px; background: {{ r.tint }}; color: {{ r.ink }}">{{ r.status }}</span></div>
+            <div style="font-size: 13px; color: #5B6678">{{ r.detail }}</div>
+            <div style="font-size: 12px; color: #5B6678">{{ r.chain }}</div>
+          </div>
+        </sc-for>
+      </sc-if>
+
+      <sc-if value="{{ hasForm }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; align-items: center; gap: 10px">
+          <button onClick="{{ closeForm }}" aria-label="ย้อนกลับ" style="width: 44px; height: 44px; border-radius: 12px; border: 0; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F1B2D" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+          <div style="font-size: 20px; font-weight: 700">{{ formTitle }}</div>
+        </div>
+        <div style="background: #FFFFFF; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+            <label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #5B6678">ตั้งแต่<input placeholder="15 ธ.ค. 2569" style="min-height: 44px; border: 1px solid #D5DBE7; border-radius: 10px; padding: 0 10px; color: #0F1B2D"></label>
+            <label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #5B6678">ถึง<input placeholder="16 ธ.ค. 2569" style="min-height: 44px; border: 1px solid #D5DBE7; border-radius: 10px; padding: 0 10px; color: #0F1B2D"></label>
+          </div>
+          <label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #5B6678">เหตุผล<textarea rows="2" placeholder="{{ formHint }}" style="border: 1px solid #D5DBE7; border-radius: 10px; padding: 10px; color: #0F1B2D; resize: none"></textarea></label>
+          <sc-if value="{{ noFile }}" hint-placeholder-val="{{ true }}">
+            <button onClick="{{ attach }}" style="min-height: 64px; border: 2px dashed #B9C4DA; border-radius: 14px; background: #F8FAFE; color: #2F5BEA; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21.4 11.1l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"></path></svg>
+              แนบรูปหรือไฟล์ (ถ่ายรูป / เลือกไฟล์)
+            </button>
+          </sc-if>
+          <sc-if value="{{ hasFile }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; align-items: center; gap: 10px; background: #EEF2FD; border-radius: 14px; padding: 10px">
+              <div style="width: 48px; height: 48px; border-radius: 10px; background: #C9D5F8; display: flex; align-items: center; justify-content: center; color: #2F5BEA; font-size: 11px; font-weight: 700">JPG</div>
+              <div style="flex: 1"><div style="font-size: 14px; font-weight: 600">{{ fileName }}</div><div style="font-size: 12px; color: #5B6678">1.2 MB · ผู้อนุมัติเปิดดูได้</div></div>
+              <button onClick="{{ removeFile }}" aria-label="ลบไฟล์" style="width: 44px; height: 44px; border: 0; background: transparent; color: #5B6678; font-size: 20px">×</button>
+            </div>
+          </sc-if>
+          <div style="font-size: 13px; font-weight: 600">สายอนุมัติ (ตามตำแหน่ง)</div>
+          <div style="display: flex; align-items: center; gap: 6px; font-size: 12px; flex-wrap: wrap">
+            <span style="background: #0F1B2D; color: #FFFFFF; padding: 5px 10px; border-radius: 99px">คุณ</span><span style="color: #9AA4B5">›</span>
+            <span style="background: #EEF2FD; color: #2F5BEA; padding: 5px 10px; border-radius: 99px">หัวหน้างาน: สมชาย</span><span style="color: #9AA4B5">›</span>
+            <span style="background: #EEF2FD; color: #2F5BEA; padding: 5px 10px; border-radius: 99px">ผู้จัดการ: ตั้ม</span><span style="color: #9AA4B5">›</span>
+            <span style="background: #F1F3F7; color: #5B6678; padding: 5px 10px; border-radius: 99px">HR รับทราบ</span>
+          </div>
+          <button onClick="{{ submit }}" style="min-height: 52px; border: 0; border-radius: 14px; background: #2F5BEA; color: #FFFFFF; font-size: 16px; font-weight: 700">ส่งคำขอ</button>
+        </div>
+      </sc-if>
+    </sc-if>
+
+    <sc-if value="{{ isApprove }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; justify-content: space-between; align-items: baseline"><div style="font-size: 20px; font-weight: 700">รออนุมัติ</div><div style="font-size: 13px; color: #5B6678">{{ pendingCount }} รายการ</div></div>
+      <sc-for list="{{ queue }}" as="q" hint-placeholder-count="3">
+        <div style="background: #FFFFFF; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 8px">
+          <div style="display: flex; justify-content: space-between; gap: 8px"><span style="font-weight: 700">{{ q.name }}</span><span style="font-size: 12px; color: #5B6678">{{ q.when }}</span></div>
+          <div style="font-size: 14px"><b style="color: {{ q.ink }}">{{ q.type }}</b> · {{ q.detail }}</div>
+          <sc-if value="{{ q.hasFile }}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #2F5BEA; background: #EEF2FD; border-radius: 10px; padding: 8px 10px">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="9" cy="9" r="2"></circle><path d="M21 15l-5-5L5 21"></path></svg>
+              {{ q.file }}
+            </div>
+          </sc-if>
+          <div style="font-size: 12px; color: #5B6678">{{ q.chain }}</div>
+          <sc-if value="{{ q.open }}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; gap: 8px">
+              <button onClick="{{ q.reject }}" style="flex: 1; min-height: 44px; border-radius: 12px; border: 1px solid #F3C4C4; background: #FFFFFF; color: #B42318; font-size: 14px; font-weight: 600">ไม่อนุมัติ</button>
+              <button onClick="{{ q.approve }}" style="flex: 2; min-height: 44px; border-radius: 12px; border: 0; background: #2F5BEA; color: #FFFFFF; font-size: 14px; font-weight: 700">อนุมัติ</button>
+            </div>
+          </sc-if>
+          <sc-if value="{{ q.closed }}" hint-placeholder-val="{{ false }}">
+            <div style="font-size: 13px; font-weight: 600; padding: 8px 10px; border-radius: 10px; background: {{ q.resultBg }}; color: {{ q.resultInk }}">{{ q.result }}</div>
+          </sc-if>
+        </div>
+      </sc-for>
+    </sc-if>
+
+    <sc-if value="{{ isSlip }}" hint-placeholder-val="{{ false }}">
+      <div style="font-size: 20px; font-weight: 700">สลิปเงินเดือน</div>
+      <div style="background: #0F1B2D; color: #FFFFFF; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 6px">
+        <div style="font-size: 13px; color: #B8C6E0">งวด 26 ต.ค. – 25 พ.ย. 2569 · โอนเข้า กสิกรไทย</div>
+        <div style="font-size: 13px; color: #B8C6E0">รับสุทธิ</div>
+        <div style="font-size: 40px; font-weight: 700; line-height: 1.1">฿19,875</div>
+      </div>
+      <div style="background: #FFFFFF; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 8px; font-size: 14px">
+        <div style="font-weight: 700; color: #1E7A57">รายได้</div>
+        <div style="display: flex; justify-content: space-between"><span>เงินเดือน</span><span>18,000.00</span></div>
+        <div style="display: flex; justify-content: space-between"><span>OT 12 ชม. (1.5 เท่า)</span><span>2,250.00</span></div>
+        <div style="display: flex; justify-content: space-between"><span>เบี้ยขยัน</span><span>500.00</span></div>
+        <div style="font-weight: 700; color: #B42318; margin-top: 6px">รายการหัก</div>
+        <div style="display: flex; justify-content: space-between"><span>ประกันสังคม 5%</span><span>875.00</span></div>
+        <div style="display: flex; justify-content: space-between"><span>ภาษีหัก ณ ที่จ่าย</span><span>0.00</span></div>
+        <div style="border-top: 1px solid #E3E8F1; padding-top: 8px; display: flex; justify-content: space-between; font-weight: 700"><span>รับสุทธิ</span><span>19,875.00</span></div>
+      </div>
+      <a href="#" style="min-height: 48px; border-radius: 14px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 600; text-decoration: none">ดาวน์โหลด PDF · ขอหนังสือรับรอง 50 ทวิ</a>
+    </sc-if>
+
+    <sc-if value="{{ isPayroll }}" hint-placeholder-val="{{ false }}">
+      <div style="font-size: 20px; font-weight: 700">ตั้งค่าและสรุปเงินเดือน</div>
+      <div style="background: #FFFFFF; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+        <div style="font-weight: 700">รอบตัดเงินเดือน</div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+          <sc-for list="{{ cutoffs }}" as="c" hint-placeholder-count="4">
+            <button onClick="{{ c.pick }}" style="min-height: 44px; border-radius: 12px; font-size: 13px; font-weight: 600; border: 2px solid {{ c.border }}; background: {{ c.bg }}; color: {{ c.ink }}">{{ c.label }}</button>
+          </sc-for>
+        </div>
+        <div style="font-size: 13px; color: #1E7A57; background: #E6F6EF; border-radius: 10px; padding: 8px 10px">{{ cutoffInfo }}</div>
+      </div>
+      <div style="background: #FFFFFF; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+        <div style="font-weight: 700">วิธีจ่ายรายคน</div>
+        <div style="display: flex; justify-content: space-between; font-size: 14px; gap: 8px"><span>สมศรี ใจดี · รายเดือน</span><span style="color: #2F5BEA">โอนกสิกรไทย</span></div>
+        <div style="display: flex; justify-content: space-between; font-size: 14px; gap: 8px"><span>ประยุทธ ช่างไม้ · รายวัน</span><span style="color: #2F5BEA">พร้อมเพย์ ทุกเสาร์</span></div>
+        <div style="display: flex; justify-content: space-between; font-size: 14px; gap: 8px"><span>อนันต์ สีสวย · รายวัน</span><span style="color: #C2410C">เงินสด</span></div>
+        <div style="display: flex; justify-content: space-between; font-size: 14px; gap: 8px"><span>วิภา มั่นคง · รายเดือน</span><span style="color: #2F5BEA">โอนกรุงเทพ</span></div>
+      </div>
+      <div style="background: #FFFFFF; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 8px; font-size: 14px">
+        <div style="font-weight: 700">ภาษี ประกันสังคม และบัญชี (งวดนี้ 196 คน)</div>
+        <div style="display: flex; justify-content: space-between"><span>เงินเดือนรวม</span><span>3,428,600</span></div>
+        <div style="display: flex; justify-content: space-between"><span>ภาษีหัก ณ ที่จ่าย (ภ.ง.ด.1)</span><span>48,320</span></div>
+        <div style="display: flex; justify-content: space-between"><span>ประกันสังคม ลูกจ้าง + นายจ้าง (สปส.1-10)</span><span>343,000</span></div>
+        <div style="display: flex; justify-content: space-between"><span>กองทุนสำรองเลี้ยงชีพ</span><span>62,140</span></div>
+        <button onClick="{{ sendAcc }}" style="min-height: 48px; margin-top: 4px; border-radius: 12px; border: 0; background: {{ accBg }}; color: #FFFFFF; font-size: 15px; font-weight: 700">{{ accLabel }}</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isReport }}" hint-placeholder-val="{{ false }}">
+      <div style="font-size: 20px; font-weight: 700">รายงาน HR · ธ.ค. 2569</div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+        <div style="background: #FFFFFF; border-radius: 16px; padding: 14px"><div style="font-size: 12px; color: #5B6678">มาทำงานวันนี้</div><div style="font-size: 28px; font-weight: 700; color: #2F5BEA">182/196</div></div>
+        <div style="background: #FFFFFF; border-radius: 16px; padding: 14px"><div style="font-size: 12px; color: #5B6678">มาสาย (เดือนนี้)</div><div style="font-size: 28px; font-weight: 700; color: #C2410C">37</div></div>
+        <div style="background: #FFFFFF; border-radius: 16px; padding: 14px"><div style="font-size: 12px; color: #5B6678">ชั่วโมง OT</div><div style="font-size: 28px; font-weight: 700">642</div></div>
+        <div style="background: #FFFFFF; border-radius: 16px; padding: 14px"><div style="font-size: 12px; color: #5B6678">เบิกเงิน/ค่าใช้จ่าย</div><div style="font-size: 28px; font-weight: 700">฿84k</div></div>
+      </div>
+      <div style="background: #FFFFFF; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+        <div style="font-weight: 700">OT ตามฝ่าย (ชม.)</div>
+        <div style="display: flex; align-items: center; gap: 8px; font-size: 13px"><span style="width: 64px">ผลิต</span><div style="flex: 1; height: 14px; background: #EEF2FD; border-radius: 7px"><div style="width: 100%; height: 14px; background: #2F5BEA; border-radius: 7px"></div></div><span style="width: 32px; text-align: right">318</span></div>
+        <div style="display: flex; align-items: center; gap: 8px; font-size: 13px"><span style="width: 64px">ติดตั้ง</span><div style="flex: 1; height: 14px; background: #EEF2FD; border-radius: 7px"><div style="width: 62%; height: 14px; background: #2F5BEA; border-radius: 7px"></div></div><span style="width: 32px; text-align: right">196</span></div>
+        <div style="display: flex; align-items: center; gap: 8px; font-size: 13px"><span style="width: 64px">CNC</span><div style="flex: 1; height: 14px; background: #EEF2FD; border-radius: 7px"><div style="width: 30%; height: 14px; background: #2F5BEA; border-radius: 7px"></div></div><span style="width: 32px; text-align: right">96</span></div>
+        <div style="display: flex; align-items: center; gap: 8px; font-size: 13px"><span style="width: 64px">ออฟฟิศ</span><div style="flex: 1; height: 14px; background: #EEF2FD; border-radius: 7px"><div style="width: 10%; height: 14px; background: #FF7A1A; border-radius: 7px"></div></div><span style="width: 32px; text-align: right">32</span></div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+        <a href="#" style="min-height: 48px; border-radius: 14px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 600; text-decoration: none; font-size: 14px">Export Excel</a>
+        <a href="#" style="min-height: 48px; border-radius: 14px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 600; text-decoration: none; font-size: 14px">ส่งอีเมลให้บัญชี</a>
+      </div>
+    </sc-if>
+    <div style="font-size: 11px; color: #5B6678; text-align: center">ข้อมูลตัวอย่างสำหรับพรีวิว</div>
+  </div>
+
+  <nav style="background: #FFFFFF; border-top: 1px solid #E3E8F1; display: flex; padding: 6px 6px 14px">
+    <button onClick="{{ goHome }}" style="flex: 1; min-height: 56px; border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 600; color: {{ cHome }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg>หน้าแรก</button>
+    <button onClick="{{ goReq }}" style="flex: 1; min-height: 56px; border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 600; color: {{ cReq }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><path d="M14 3v6h6M12 18v-6M9 15h6"></path></svg>คำขอ</button>
+    <sc-if value="{{ canApprove }}" hint-placeholder-val="{{ false }}">
+      <button onClick="{{ goApprove }}" style="flex: 1; min-height: 56px; border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 600; position: relative; color: {{ cApprove }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 11l3 3 8-8"></path><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"></path></svg>อนุมัติ<span style="position: absolute; top: 4px; left: 54%; min-width: 18px; height: 18px; border-radius: 9px; background: #FF7A1A; color: #FFFFFF; font-size: 11px; line-height: 18px">{{ pendingCount }}</span></button>
+    </sc-if>
+    <button onClick="{{ goPay }}" style="flex: 1; min-height: 56px; border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 600; color: {{ cPay }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2"></rect><circle cx="12" cy="12.5" r="2.5"></circle><path d="M6 10v5M18 10v5"></path></svg>{{ payLabel }}</button>
+    <sc-if value="{{ isHr }}" hint-placeholder-val="{{ false }}">
+      <button onClick="{{ goReport }}" style="flex: 1; min-height: 56px; border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 600; color: {{ cReport }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>รายงาน</button>
+    </sc-if>
+  </nav>
+</div>
+</template>
+<script src="runtime.js"></script>
+<script src="logic.js"></script>
+<script>
+mountPreview(document.getElementById('tpl'), document.getElementById('app'), Component);
+// ย่อ/ขยายให้พอดีจอ
+function fit() {
+  const app = document.getElementById('app');
+  const s = Math.min(window.innerWidth / 390, (window.innerHeight - (window.innerWidth > 500 ? 48 : 0)) / 844, window.innerWidth > 500 ? 1 : 2);
+  app.style.transform = 'scale(' + s + ')';
+  app.parentElement.style.height = (844 * s + (window.innerWidth > 500 ? 48 : 0)) + 'px';
+}
+window.addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>
