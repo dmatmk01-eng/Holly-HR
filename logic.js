@@ -34,7 +34,9 @@ class Component extends DCLogic {
       ['บิล', 'เบิกค่าใช้จ่าย', '#F4F0FF', '#6D28D9', 'แนบใบเสร็จ'],
       ['เวลา', 'แก้เวลาเข้า-ออก', '#ECFEFF', '#0E7490', 'ลืมสแกน / เครื่องขัดข้อง'],
       ['กะ', 'สลับกะ', '#F1F5F9', '#334155', 'สลับกับใคร วันไหน'],
-      ['นอก', 'ทำงานนอกสถานที่', '#FEF9C3', '#854D0E', 'ไซต์งาน / ลูกค้า']
+      ['นอก', 'ทำงานนอกสถานที่', '#FEF9C3', '#854D0E', 'ไซต์งาน / ลูกค้า'],
+      ['ของ', 'เบิกอุปกรณ์/ยูนิฟอร์ม', '#FFF7ED', '#9A3412', 'รายการ ขนาด จำนวน และเหตุผล เช่น ของเดิมชำรุด'],
+      ['ออก', 'แจ้งลาออก', '#FDECEC', '#B42318', 'วันทำงานวันสุดท้ายและเหตุผล (แจ้งล่วงหน้าอย่างน้อย 30 วัน)']
     ];
     const types = typeList.map(([short, label, tint, ink, hint]) => ({ short, label, tint, ink, pick: () => set({ form: { label, hint }, file: false }) }));
 
@@ -85,7 +87,7 @@ class Component extends DCLogic {
       isLead: s.role !== 'emp', teamIn: s.role === 'hr' ? 182 : 18, teamLate: s.role === 'hr' ? 6 : 1, teamLeave: s.role === 'hr' ? 5 : 1, teamAbsent: s.role === 'hr' ? 3 : 0,
       types, myReqs: s.myReqs, noForm: !s.form, hasForm: !!s.form, showToast: s.toast,
       formTitle: s.form ? s.form.label : '', formHint: s.form ? s.form.hint : '',
-      noFile: !s.file, hasFile: s.file, fileName: s.form && s.form.label.indexOf('ค่าใช้จ่าย') >= 0 ? 'ใบเสร็จ.jpg' : 'ใบรับรองแพทย์.jpg',
+      noFile: !s.file, hasFile: s.file, fileName: !s.form ? '' : s.form.label.indexOf('ค่าใช้จ่าย') >= 0 ? 'ใบเสร็จ.jpg' : s.form.label.indexOf('อุปกรณ์') >= 0 ? 'รูปของเดิมที่ชำรุด.jpg' : s.form.label.indexOf('ลาออก') >= 0 ? 'หนังสือลาออก.pdf' : 'ใบรับรองแพทย์.jpg',
       attach: () => set({ file: true }), removeFile: () => set({ file: false }), closeForm: () => set({ form: null }),
       submit: () => set({
         form: null, toast: true,
